@@ -1,0 +1,31 @@
+graph TD
+    subgraph Edge
+        ConnectorAPI
+        AnalystUI
+    end
+    subgraph CoreCluster
+        AdapterWorkers
+        NormalizationService
+        IdentityGraphService
+        EnrichmentWorkers
+        ScoringService
+        ExportService
+    end
+    subgraph DataLayer
+        Kafka
+        PostgreSQL
+        Redis
+        RawArchive
+    end
+    ConnectorAPI --> AdapterWorkers
+    AnalystUI --> ExportService
+    AdapterWorkers --> Kafka
+    Kafka --> NormalizationService
+    NormalizationService --> PostgreSQL
+    NormalizationService --> IdentityGraphService
+    Kafka --> EnrichmentWorkers
+    EnrichmentWorkers --> PostgreSQL
+    ScoringService --> PostgreSQL
+    ExportService --> PostgreSQL
+    AdapterWorkers --> RawArchive
+    EnrichmentWorkers --> Redis

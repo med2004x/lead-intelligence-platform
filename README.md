@@ -10,6 +10,16 @@ Revenue teams buying or scraping lead data usually inherit three problems at onc
 
 See [`docs/diagrams/system-overview.mmd`](docs/diagrams/system-overview.mmd).
 
+## Documentation Index
+
+- [`docs/architecture.md`](docs/architecture.md)
+- [`docs/system-design.md`](docs/system-design.md)
+- [`docs/data-model.md`](docs/data-model.md)
+- [`docs/scaling.md`](docs/scaling.md)
+- [`docs/operations.md`](docs/operations.md)
+- [`docs/security.md`](docs/security.md)
+- Diagram pack in [`docs/diagrams/`](docs/diagrams/)
+
 ## Key Design Decisions
 
 - Raw provider payloads are stored immutably before normalization so the platform can replay mapping logic when provider schemas drift.

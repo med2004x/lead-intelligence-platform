@@ -1,0 +1,9 @@
+sequenceDiagram
+    Connector->>Adapter: Publish raw record reference
+    Adapter->>Normalization: Normalize provider payload
+    Normalization->>IdentityGraph: Resolve canonical links
+    IdentityGraph-->>Normalization: Company/contact match set
+    Normalization->>Enrichment: Request missing attributes
+    Enrichment->>Scoring: Submit enriched lead facts
+    Scoring-->>Export: Mark lead as exportable
+    Export-->>CRM: Push qualified lead batch

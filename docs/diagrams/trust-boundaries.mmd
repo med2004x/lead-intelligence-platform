@@ -1,0 +1,9 @@
+flowchart TD
+    Providers -->|Signed webhook or scheduled pull| ConnectorBoundary
+    ConnectorBoundary --> RawArchive
+    ConnectorBoundary --> EventBoundary
+    EventBoundary --> CanonicalDataBoundary
+    CanonicalDataBoundary --> EnrichmentBoundary
+    CanonicalDataBoundary --> AnalystBoundary
+    EnrichmentBoundary --> ExportBoundary
+    ExportBoundary --> CRMSystems
