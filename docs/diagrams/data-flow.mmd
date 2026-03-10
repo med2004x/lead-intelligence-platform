@@ -1,0 +1,8 @@
+flowchart LR
+    RawPayload --> Archive
+    Archive --> Normalize
+    Normalize --> Match
+    Match --> Enrich
+    Enrich --> Score
+    Score --> Qualify
+    Qualify --> CRMExport

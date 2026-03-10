@@ -1,0 +1,13 @@
+graph TD
+    Providers --> ConnectorControlPlane
+    ConnectorControlPlane --> IngestionAdapters
+    IngestionAdapters --> RawArchive
+    IngestionAdapters --> Kafka
+    Kafka --> NormalizationService
+    NormalizationService --> PostgreSQL
+    NormalizationService --> IdentityGraph
+    Kafka --> EnrichmentWorkers
+    EnrichmentWorkers --> PostgreSQL
+    PostgreSQL --> ScoringService
+    ScoringService --> ExportService
+    ExportService --> CRM

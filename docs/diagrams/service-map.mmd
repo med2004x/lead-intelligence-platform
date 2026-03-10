@@ -1,0 +1,20 @@
+graph LR
+    subgraph Control
+        ConnectorAPI
+        Scheduler
+    end
+    subgraph DataPlane
+        Adapters
+        Normalizer
+        IdentityGraph
+        Enrichment
+        Scoring
+        Export
+    end
+    ConnectorAPI --> Scheduler
+    Scheduler --> Adapters
+    Adapters --> Normalizer
+    Normalizer --> IdentityGraph
+    IdentityGraph --> Enrichment
+    Enrichment --> Scoring
+    Scoring --> Export
